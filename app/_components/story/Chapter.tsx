@@ -85,7 +85,7 @@ export default function Chapter({
                 <span className="text-fg">{meta.n}</span> — {meta.label}
               </p>
               <h2 id={`${meta.id}-title`} className="mt-6 font-medium">
-                <span className="ch-title block text-title">{title}</span>
+                <span className="ch-title block text-title font-[560]">{title}</span>
                 <span className="ch-line mt-4 block max-w-[30ch] text-[clamp(1.25rem,2.1vw,1.75rem)] leading-[1.3] tracking-[-0.015em] text-fg-2">
                   {line}
                 </span>

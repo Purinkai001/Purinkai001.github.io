@@ -9,11 +9,11 @@ export default function Nav({ hasResume }: { hasResume: boolean }) {
           Purin Denkawin
         </a>
         <a
-          href={hasResume ? "/resume.pdf" : "#contact"}
+          href={hasResume ? "/Purin-denkawin-CV.pdf" : "#contact"}
           {...(hasResume ? { target: "_blank", rel: "noreferrer" } : {})}
           className="rounded-full bg-fg px-3.5 py-1.5 text-[13px] font-medium text-bg transition-opacity hover:opacity-85"
         >
-          {hasResume ? "Résumé" : "Contact"}
+          {hasResume ? "CV" : "Contact"}
         </a>
       </nav>
     </header>

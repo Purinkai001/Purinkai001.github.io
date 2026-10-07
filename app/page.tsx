@@ -11,8 +11,8 @@ import ChapterRail from "./_components/story/ChapterRail";
 import Chapter from "./_components/story/Chapter";
 import Focus from "./_components/story/Focus";
 
-// Rendered at build time; the résumé button only appears once public/resume.pdf exists.
-const hasResume = existsSync(path.join(process.cwd(), "public", "resume.pdf"));
+// Checked at build time; the CV buttons only appear while the PDF is in public/.
+const hasResume = existsSync(path.join(process.cwd(), "public", "Purin-denkawin-CV.pdf"));
 
 /*
  * One structure, reshaped chapter by chapter, in the order it happened:
@@ -69,8 +69,9 @@ export default function Home() {
         <Chapter
           index={4}
           stage={4}
-          title="Looking for research positions"
-          line="in medical AI."
+          title="Purin Denkawin"
+          line="Medical student and ML/software engineer."
+          chips={["Bangkok, Thailand", "Computational pathology", "ML infrastructure", "Production web systems"]}
           footer={<ContactActions hasResume={hasResume} />}
           short
         />

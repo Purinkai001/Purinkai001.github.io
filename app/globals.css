@@ -7,7 +7,7 @@
   --color-bg-3: #161718;
   --color-fg: #f7f8f8;
   --color-fg-2: #8a8f98;
-  --color-fg-3: #62666d;
+  --color-fg-3: #7b8089;
   --color-hair: rgb(255 255 255 / 0.08);
   --color-hair-2: rgb(255 255 255 / 0.14);
   --color-accent: #7c84ff;
@@ -48,6 +48,15 @@
     background: var(--color-accent);
     color: var(--color-bg);
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-variation-settings: "opsz" 32;
+  }
+  p {
+    text-wrap: pretty;
+  }
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
@@ -69,7 +78,8 @@
   }
   .fig {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-fg-3);

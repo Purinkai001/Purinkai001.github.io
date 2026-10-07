@@ -7,31 +7,31 @@ import VideoFrame from "./VideoFrame";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Link = { label: string; href: string };
 type Panel = {
   title: string;
   line: string;
-  metric: string;
-  link?: Link;
+  /** a number worth reading at a glance */
+  metric?: { value: string; unit: string };
+  /** shown instead of a metric when there is no number */
+  tag?: string;
+  link?: { label: string; href: string };
   media: ReactNode;
 };
 
 /* eslint-disable @next/next/no-img-element */
-function Shot({ src, alt }: { src: string; alt: string }) {
+function Shot({ src, alt, position = "object-top" }: { src: string; alt: string; position?: string }) {
   return (
     <img
       src={src}
       alt={alt}
-      width={1600}
-      height={1000}
       loading="lazy"
       decoding="async"
-      className="shot absolute inset-0 h-full w-full object-cover object-top"
+      className={`shot absolute inset-0 h-full w-full object-cover ${position}`}
     />
   );
 }
 
-/** Screenshot with optional walkthrough videos that replace it in place. */
+/** Screenshot with walkthrough videos that replace it in place. */
 function ShotWithVideos({
   src,
   alt,
@@ -46,7 +46,7 @@ function ShotWithVideos({
   return (
     <>
       {v ? (
-        <VideoFrame key={v.id} id={v.id} title={`BuddyBudder — ${v.label}`} poster={v.poster} fill />
+        <VideoFrame key={v.id} id={v.id} title={`BuddyBudder — ${v.label} walkthrough`} poster={v.poster} fill />
       ) : (
         <Shot src={src} alt={alt} />
       )}
@@ -63,7 +63,7 @@ function ShotWithVideos({
             <svg width="9" height="10" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
               <path d="M3 1.8v10.4a.8.8 0 0 0 1.2.7l8.6-5.2a.8.8 0 0 0 0-1.4L4.2 1.1A.8.8 0 0 0 3 1.8Z" />
             </svg>
-            {x.label}
+            {x.label} walkthrough
           </button>
         ))}
       </div>
@@ -74,47 +74,28 @@ function ShotWithVideos({
 const panels: Panel[] = [
   {
     title: "SIMSAT 2026",
-    line: "Online exam platform with auto-grading and anti-cheat monitoring.",
-    metric: "4,500+ users",
+    line: "Online exam for the Siriraj Mathematics and Science Aptitude Test: auto-grading, tab-switch detection, submission monitoring.",
+    metric: { value: "4,500+", unit: "users" },
     link: { label: "Facebook", href: "https://www.facebook.com/simsatbysirirajstudent" },
-    media: (
-      <div className="absolute inset-0 flex flex-col items-center justify-center bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:40px_40px]">
-        <p className="text-[clamp(4rem,9vw,8rem)] font-medium leading-none tracking-[-0.05em]">4,500+</p>
-        <p className="fig mt-4">Exam takers</p>
-        <ul className="mt-10 flex flex-wrap justify-center gap-2 px-6">
-          {["MCQ auto-grading", "Partial short-answer grading", "Tab-switch detection", "Submission timeline"].map((t) => (
-            <li key={t} className="rounded-full border border-hair-2 px-3 py-1 text-[12px] text-fg-2">
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-    ),
+    media: <Shot src="/media/simsat.jpg" alt="SIMSAT — 5th Siriraj Mathematics and Science Aptitude Test" position="object-center" />,
   },
   {
     title: "SIMPIC 2026",
-    line: "Real-time contest platform for live rounds. Led ~50 staff.",
-    metric: "Team lead",
-    media: (
-      <VideoFrame
-        id="wrkl7gTc8LY"
-        title="SIMPIC 2026 — Infinity round (semi-final)"
-        poster="/media/yt-simpic.webp"
-        fill
-      />
-    ),
+    line: "Real-time contest platform with synchronized live scoring. I led about 50 staff.",
+    metric: { value: "~50", unit: "staff led" },
+    media: <VideoFrame id="wrkl7gTc8LY" title="SIMPIC 2026 — Infinity round (semi-final)" poster="/media/yt-simpic.webp" fill />,
   },
   {
     title: "HailNight 2026",
-    line: "Event site and ticketing.",
-    metric: "~3,000 users",
+    line: "Event site and ticketing platform.",
+    metric: { value: "~3,000", unit: "users" },
     link: { label: "hailnight.com", href: "https://hailnight.com/" },
     media: <Shot src="/media/hailnight.webp" alt="HailNight 2026 website" />,
   },
   {
     title: "BuddyBudder",
-    line: "On-site game for facility visitors, with player and admin apps.",
-    metric: "400+ users",
+    line: "On-site interactive game, with separate player and admin apps.",
+    metric: { value: "400+", unit: "users" },
     link: { label: "Site (gated)", href: "https://buddy-budder137.vercel.app/" },
     media: (
       <ShotWithVideos
@@ -129,22 +110,22 @@ const panels: Panel[] = [
   },
   {
     title: "siriraj136.com",
-    line: "The class's academic resource hub.",
-    metric: "400+ users",
+    line: "Academic resource hub for the class.",
+    metric: { value: "400+", unit: "users" },
     link: { label: "siriraj136.com", href: "https://siriraj136.com/" },
     media: <Shot src="/media/siriraj136-2.webp" alt="siriraj136.com dashboard" />,
   },
   {
     title: "Siriraj136 Merchandise",
     line: "Pre-order storefront with cart and order tracking.",
-    metric: "E-commerce",
-    link: { label: "merchandise.siriraj136.com", href: "https://merchandise.siriraj136.com/" },
+    tag: "E-commerce",
+    link: { label: "Visit", href: "https://merchandise.siriraj136.com/" },
     media: <Shot src="/media/merchandise.webp" alt="Siriraj136 merchandise storefront" />,
   },
   {
     title: "SIPIstar 2026",
-    line: "Authenticated live voting; 10% of online revenue donated to the Siriraj Foundation.",
-    metric: "Live voting",
+    line: "Authenticated live voting. 10% of online revenue went to the Siriraj Foundation.",
+    tag: "Live voting",
     link: { label: "Facebook", href: "https://www.facebook.com/sipistar2023" },
     media: (
       <div className="absolute inset-0 flex items-start justify-center gap-[4%] overflow-hidden bg-[radial-gradient(70%_80%_at_50%_100%,rgba(124,132,255,0.22),transparent_70%)] pt-[6%]">
@@ -164,8 +145,8 @@ const panels: Panel[] = [
   },
   {
     title: "CodeType",
-    line: "Typing practice on real code from any GitHub repo. Personal project.",
-    metric: "Side project",
+    line: "Typing practice on real code from any GitHub repo.",
+    tag: "Personal project",
     link: { label: "Try it", href: "https://codetyper-ochre.vercel.app/" },
     media: <Shot src="/media/codetype.webp" alt="CodeType typing practice app" />,
   },
@@ -182,45 +163,59 @@ export default function ChapterFullstack() {
     mm.add("(min-width: 768px)", () => {
       const o = outer.current!;
       const t = track.current!;
+      const items = gsap.utils.toArray<HTMLElement>(".panel", t);
+      const last = items.length - 1;
       const distance = () => t.scrollWidth - window.innerWidth;
-      const setHeight = () => (o.style.height = `${distance() + window.innerHeight}px`);
+      const setHeight = () => (o.style.height = `${distance() * 1.6 + window.innerHeight}px`);
       setHeight();
       ScrollTrigger.addEventListener("refreshInit", setHeight);
 
+      // Each project holds centred for half of its scroll span, then glides to the next.
+      const dwell = (p: number) => {
+        const x = p * last;
+        const i = Math.min(Math.floor(x), last - 1);
+        const f = Math.min(1, Math.max(0, (x - i - 0.25) / 0.5));
+        return (i + f * f * (3 - 2 * f)) / last;
+      };
+
+      // The project nearest the centre is lit; neighbours dim and step back.
+      const focusPanels = (progress: number) => {
+        const at = progress * last;
+        items.forEach((el, i) => {
+          const d = Math.min(1, Math.abs(i - at));
+          el.style.opacity = String(1 - d * 0.7);
+          el.style.transform = `scale(${1 - d * 0.06})`;
+        });
+        setCurrent(Math.round(at) + 1);
+        if (bar.current) bar.current.style.transform = `scaleX(${progress})`;
+      };
+      focusPanels(0);
+
       const tween = gsap.to(t, {
         x: () => -distance(),
-        ease: "none",
+        ease: dwell,
         scrollTrigger: {
           trigger: o,
           start: "top top",
           end: "bottom bottom",
           scrub: 0.6,
           invalidateOnRefresh: true,
-          onUpdate: (s) => {
-            if (bar.current) bar.current.style.transform = `scaleX(${s.progress})`;
-            setCurrent(Math.min(panels.length, Math.round(s.progress * (panels.length - 1)) + 1));
-          },
+          onUpdate: (s) => focusPanels(dwell(s.progress)),
         },
       });
 
-      // Each screenshot drifts slightly against the track for depth.
-      gsap.utils.toArray<HTMLElement>(".panel").forEach((p) => {
+      // Each image drifts slightly against the track for depth.
+      items.forEach((p) => {
         const shot = p.querySelector(".shot");
         if (!shot) return;
         gsap.fromTo(
           shot,
-          { xPercent: 4, scale: 1.08 },
+          { xPercent: 3, scale: 1.07 },
           {
-            xPercent: -4,
-            scale: 1.08,
+            xPercent: -3,
+            scale: 1.07,
             ease: "none",
-            scrollTrigger: {
-              trigger: p,
-              containerAnimation: tween,
-              start: "left right",
-              end: "right left",
-              scrub: true,
-            },
+            scrollTrigger: { trigger: p, containerAnimation: tween, start: "left right", end: "right left", scrub: true },
           },
         );
       });
@@ -228,6 +223,10 @@ export default function ChapterFullstack() {
       return () => {
         ScrollTrigger.removeEventListener("refreshInit", setHeight);
         o.style.height = "";
+        items.forEach((el) => {
+          el.style.opacity = "";
+          el.style.transform = "";
+        });
       };
     });
     return () => mm.revert();
@@ -235,36 +234,47 @@ export default function ChapterFullstack() {
 
   return (
     <section aria-label="Software projects" className="pb-[10vh]">
-      <div ref={outer} className="relative">
+      <div ref={outer} className="relative [--pw:min(56vw,calc((100svh-20rem)*1.6))]">
         <div className="md:sticky md:top-0 md:flex md:h-svh md:flex-col md:justify-center md:overflow-hidden md:pt-16">
           <div
             ref={track}
-            className="flex flex-col gap-16 px-5 md:w-max md:flex-row md:gap-[4vw] md:pl-[max(2rem,calc((100vw-1200px)/2+2rem))] md:pr-[8vw]"
+            className="flex flex-col gap-20 px-5 md:w-max md:flex-row md:gap-[3vw] md:px-[calc((100vw-var(--pw))/2)]"
           >
             {panels.map((p, i) => (
-              <article key={p.title} className="panel md:w-[min(70vw,calc((100svh-15rem)*1.6))]">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-hair-2 bg-bg-2">
+              <article key={p.title} className="panel origin-center md:w-[var(--pw)]">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-hair-2 bg-bg-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
                   {p.media}
                 </div>
-                <div className="mt-5 flex flex-wrap items-start justify-between gap-x-8 gap-y-2">
+
+                <div className="mt-6 flex items-end justify-between gap-6">
                   <div className="min-w-0">
                     <p className="fig">04.{i + 1}</p>
-                    <h3 className="mt-2 text-[22px] font-medium tracking-[-0.02em]">{p.title}</h3>
-                    <p className="mt-1 max-w-[52ch] text-[15px] leading-relaxed text-fg-2">{p.line}</p>
+                    <h3 className="mt-2 text-[26px] font-[560] leading-tight tracking-[-0.025em]">{p.title}</h3>
                   </div>
-                  <div className="flex items-center gap-5 pt-6 text-[14px]">
-                    <span className="text-fg">{p.metric}</span>
-                    {p.link && (
-                      <a
-                        href={p.link.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-fg-2 transition-colors hover:text-fg"
-                      >
-                        {p.link.label} ↗
-                      </a>
-                    )}
-                  </div>
+                  {p.metric ? (
+                    <p className="shrink-0 text-right">
+                      <span className="block text-[30px] font-[560] leading-none tracking-[-0.03em] tabular-nums">
+                        {p.metric.value}
+                      </span>
+                      <span className="fig mt-1.5 block">{p.metric.unit}</span>
+                    </p>
+                  ) : (
+                    <span className="fig shrink-0 rounded-full border border-hair-2 px-3 py-1.5">{p.tag}</span>
+                  )}
+                </div>
+
+                <div className="mt-3 flex items-start justify-between gap-6 border-t border-hair pt-3">
+                  <p className="max-w-[56ch] text-[15px] leading-relaxed text-fg-2">{p.line}</p>
+                  {p.link && (
+                    <a
+                      href={p.link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="shrink-0 text-[14px] text-fg transition-opacity hover:opacity-70"
+                    >
+                      {p.link.label} ↗
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
@@ -272,11 +282,12 @@ export default function ChapterFullstack() {
 
           <div className="shell mt-10 hidden items-center gap-6 md:flex">
             <span className="fig tabular-nums">
-              {String(current).padStart(2, "0")} / {String(panels.length).padStart(2, "0")}
+              <span className="text-fg">{String(current).padStart(2, "0")}</span> / {String(panels.length).padStart(2, "0")}
             </span>
             <div className="h-px flex-1 bg-hair">
               <div ref={bar} className="h-px origin-left scale-x-0 bg-fg" />
             </div>
+            <span className="fig">Scroll to browse</span>
           </div>
         </div>
       </div>

@@ -19,12 +19,12 @@ export default function ContactActions({ hasResume }: { hasResume: boolean }) {
       </a>
       {hasResume && (
         <a
-          href="/resume.pdf"
+          href="/Purin-denkawin-CV.pdf"
           target="_blank"
           rel="noreferrer"
           className="rounded-full border border-hair-2 bg-bg/40 px-5 py-2.5 text-[14px] text-fg backdrop-blur-sm transition-colors hover:border-fg-3"
         >
-          Résumé ↗
+          CV ↗
         </a>
       )}
     </div>

@@ -29,7 +29,7 @@ export default function Hero() {
       <div className="shell flex h-full flex-col justify-end pb-[14vh] md:justify-center md:pb-0">
         <div className="hero-copy max-w-[760px]">
           <p className="fig hero-fade">M.D. candidate · Siriraj Hospital, Mahidol University</p>
-          <h1 className="mt-6 text-[clamp(2.5rem,5vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.035em]">
+          <h1 className="mt-6 text-[clamp(2.5rem,5vw,4.25rem)] font-[560] leading-[1.04] tracking-[-0.035em]">
             <span className="block overflow-hidden pb-1">
               <span className="hero-line block">Purin Denkawin</span>
             </span>
