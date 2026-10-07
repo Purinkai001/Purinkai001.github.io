@@ -37,22 +37,8 @@ export default function ChapterML() {
   }, []);
 
   return (
-    <section id="ml" className="pb-[18vh]">
-      <Reveal className="shell grid gap-6 md:grid-cols-2 md:gap-12">
-        <div data-reveal>
-          <p className="fig">1.0 — Machine learning</p>
-          <h2 className="mt-5 text-title font-medium">
-            CRIFFIN
-            <span className="block text-fg-2">Pathology AI, served.</span>
-          </h2>
-        </div>
-        <p data-reveal className="self-end text-lg leading-relaxed text-fg-2 md:max-w-[42ch]">
-          An inference engine for <span className="text-fg">CONCH</span>, a pathology
-          vision–language model, running over gigapixel whole-slide images.
-        </p>
-      </Reveal>
-
-      <div ref={stage} className="shell mt-16 [perspective:1400px] md:mt-20">
+    <section aria-label="CRIFFIN demo and specifications" className="pb-[16vh]">
+      <div ref={stage} className="shell [perspective:1400px]">
         <div className="ml-frame relative origin-bottom will-change-transform">
           <div
             aria-hidden="true"

@@ -8,16 +8,19 @@ export default function VideoFrame({
   title,
   poster,
   className = "",
+  fill = false,
 }: {
   id: string;
   title: string;
   poster: string;
   className?: string;
+  /** fill a positioned parent instead of sizing itself to 16:9 */
+  fill?: boolean;
 }) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className={`relative aspect-video overflow-hidden bg-bg-2 ${className}`}>
+    <div className={`${fill ? "absolute inset-0" : "relative aspect-video"} overflow-hidden bg-bg-2 ${className}`}>
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`}

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Reveal from "./Reveal";
 import VideoFrame from "./VideoFrame";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -47,7 +46,7 @@ function ShotWithVideos({
   return (
     <>
       {v ? (
-        <VideoFrame key={v.id} id={v.id} title={`BuddyBudder — ${v.label}`} poster={v.poster} className="absolute inset-0 h-full" />
+        <VideoFrame key={v.id} id={v.id} title={`BuddyBudder — ${v.label}`} poster={v.poster} fill />
       ) : (
         <Shot src={src} alt={alt} />
       )}
@@ -101,7 +100,7 @@ const panels: Panel[] = [
         id="wrkl7gTc8LY"
         title="SIMPIC 2026 — Infinity round (semi-final)"
         poster="/media/yt-simpic.webp"
-        className="absolute inset-0 h-full"
+        fill
       />
     ),
   },
@@ -235,22 +234,8 @@ export default function ChapterFullstack() {
   }, []);
 
   return (
-    <section id="fullstack" className="pb-[14vh]">
-      <Reveal className="shell grid gap-6 md:grid-cols-2 md:gap-12">
-        <div data-reveal>
-          <p className="fig">2.0 — Full-stack</p>
-          <h2 className="mt-5 text-title font-medium">
-            Platforms in production.
-            <span className="block text-fg-2">Used by thousands.</span>
-          </h2>
-        </div>
-        <p data-reveal className="self-end text-lg leading-relaxed text-fg-2 md:max-w-[42ch]">
-          Built and run as <span className="text-fg">IT developer for Siriraj136</span>, on
-          Next.js and Firebase.
-        </p>
-      </Reveal>
-
-      <div ref={outer} className="relative mt-16 md:mt-10">
+    <section aria-label="Software projects" className="pb-[10vh]">
+      <div ref={outer} className="relative">
         <div className="md:sticky md:top-0 md:flex md:h-svh md:flex-col md:justify-center md:overflow-hidden md:pt-16">
           <div
             ref={track}
@@ -263,7 +248,7 @@ export default function ChapterFullstack() {
                 </div>
                 <div className="mt-5 flex flex-wrap items-start justify-between gap-x-8 gap-y-2">
                   <div className="min-w-0">
-                    <p className="fig">2.{i + 1}</p>
+                    <p className="fig">04.{i + 1}</p>
                     <h3 className="mt-2 text-[22px] font-medium tracking-[-0.02em]">{p.title}</h3>
                     <p className="mt-1 max-w-[52ch] text-[15px] leading-relaxed text-fg-2">{p.line}</p>
                   </div>
