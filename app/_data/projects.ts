@@ -241,7 +241,7 @@ export const projects: Project[] = [
     kicker: "Authenticated live voting",
     summary:
       "A popular-vote platform for SIPIstar 2026. 10% of online revenue went to the Siriraj Foundation.",
-    scale: "30,000+ votes",
+    scale: "Live voting",
     role: "Full-stack developer",
     stack: ["Next.js", "Firebase"],
     year: "2026",

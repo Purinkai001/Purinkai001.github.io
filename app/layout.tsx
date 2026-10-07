@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
+import SmoothScroll from "./_components/SmoothScroll";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -12,46 +13,27 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-});
-
 const description =
-  "Medical student at Siriraj Hospital, Mahidol University, building production web platforms and ML infrastructure for medicine. Selected work: CRIFFIN, SIMSAT, SIMPIC, HailNight and more.";
+  "Purin Denkawin — machine learning, full-stack engineering and medicine. M.D. candidate at Siriraj Hospital, Mahidol University.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://purinkai001.github.io"),
-  title: "Purin Denkawin — Physician-in-training, software engineer",
+  title: "Purin Denkawin",
   description,
-  authors: [{ name: "Purin Denkawin" }],
-  openGraph: {
-    title: "Purin Denkawin — Selected work",
-    description,
-    url: "/",
-    siteName: "Purin Denkawin",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Purin Denkawin — Selected work",
-    description,
-  },
+  openGraph: { title: "Purin Denkawin", description, url: "/", type: "website" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3f1ec",
+  themeColor: "#08090a",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
-    >
-      <body>{children}</body>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} antialiased`}>
+      <body>
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }

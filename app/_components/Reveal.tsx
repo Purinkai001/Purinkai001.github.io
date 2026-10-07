@@ -1,45 +1,42 @@
 "use client";
 
 import { useEffect, useRef, type ElementType, type ReactNode } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-type Props = {
+gsap.registerPlugin(ScrollTrigger);
+
+/** Children marked `data-reveal` rise in from a blur, staggered, when the group enters view. */
+export default function Reveal({
+  children,
+  className = "",
+  as: Tag = "div",
+  id,
+}: {
   children: ReactNode;
   className?: string;
-  delay?: number;
   as?: ElementType;
-};
-
-export default function Reveal({ children, className = "", delay = 0, as: Tag = "div" }: Props) {
-  const ref = useRef<HTMLElement | null>(null);
+  id?: string;
+}) {
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      el.dataset.visible = "true";
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            (e.target as HTMLElement).dataset.visible = "true";
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    const ctx = gsap.context(() => {
+      gsap.from("[data-reveal]", {
+        opacity: 0,
+        y: 32,
+        filter: "blur(8px)",
+        duration: 1.1,
+        ease: "expo.out",
+        stagger: 0.09,
+        scrollTrigger: { trigger: ref.current, start: "top 80%" },
+      });
+    }, ref);
+    return () => ctx.revert();
   }, []);
 
   return (
-    <Tag
-      ref={ref}
-      className={`reveal ${className}`.trim()}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
+    <Tag ref={ref} id={id} className={className}>
       {children}
     </Tag>
   );

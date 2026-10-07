@@ -1,34 +1,45 @@
-import { profile, projects } from "../_data/projects";
+const links = [
+  { href: "#ml", label: "Machine learning" },
+  { href: "#fullstack", label: "Full-stack" },
+  { href: "#medicine", label: "Medicine" },
+  { href: "#contact", label: "Contact" },
+];
 
 export default function Nav({ hasResume }: { hasResume: boolean }) {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-paper/80 backdrop-blur-md">
-      <nav className="shell flex h-14 items-center justify-between gap-6" aria-label="Primary">
-        <a href="#top" className="flex items-baseline gap-3">
-          <span className="font-serif text-[1.375rem] leading-none tracking-tight">
-            {profile.name}
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-hair bg-bg/70 backdrop-blur-xl">
+      <nav className="shell flex h-16 items-center justify-between" aria-label="Primary">
+        <a href="#top" className="flex items-center gap-2.5 text-[15px] font-medium tracking-tight">
+          <span aria-hidden="true" className="grid h-5 w-5 place-items-center rounded-[5px] bg-fg text-[11px] font-semibold text-bg">
+            P
           </span>
-          <span className="label hidden text-ink-3 md:inline">M.D. candidate · Engineer</span>
+          Purin Denkawin
         </a>
-
-        <div className="flex items-center gap-5 sm:gap-7">
-          <a href="#work" className="label link text-ink-2 hover:text-ink">
-            Work<sup className="ml-0.5 text-accent">{projects.length}</sup>
-          </a>
-          <a href="#about" className="label link hidden text-ink-2 hover:text-ink sm:inline">
-            About
-          </a>
-          <a href="#contact" className="label link text-ink-2 hover:text-ink">
-            Contact
-          </a>
-          {hasResume && (
+        <div className="flex items-center gap-7">
+          <ul className="hidden items-center gap-7 md:flex">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="text-[13px] text-fg-2 transition-colors hover:text-fg">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {hasResume ? (
             <a
               href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="label rounded-[4px] bg-ink px-3 py-2 text-paper transition-colors hover:bg-accent"
+              className="rounded-full bg-fg px-3.5 py-1.5 text-[13px] font-medium text-bg transition-opacity hover:opacity-85"
             >
-              Résumé ↗
+              Résumé
+            </a>
+          ) : (
+            <a
+              href="#contact"
+              className="rounded-full bg-fg px-3.5 py-1.5 text-[13px] font-medium text-bg transition-opacity hover:opacity-85 md:hidden"
+            >
+              Contact
             </a>
           )}
         </div>
