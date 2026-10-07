@@ -6,6 +6,7 @@ import Hero from "./_components/Hero";
 import Statement from "./_components/Statement";
 import Capabilities from "./_components/Capabilities";
 import ChapterML from "./_components/ChapterML";
+import ChapterFullstack from "./_components/ChapterFullstack";
 
 // Rendered at build time; the résumé button only appears once public/resume.pdf exists.
 const hasResume = existsSync(path.join(process.cwd(), "public", "resume.pdf"));
@@ -19,9 +20,9 @@ export default function Home() {
         <Statement />
         <Capabilities />
         <ChapterML />
-        {/* Prototype ends here: 2.0 Full-stack, 3.0 Medicine & science and Contact follow once approved. */}
+        <ChapterFullstack />
         <div className="shell pb-32">
-          <p className="fig">Prototype — 2.0 Full-stack · 3.0 Medicine & science · Contact to follow</p>
+          <p className="fig">3.0 Medicine & science · Contact — next</p>
         </div>
       </main>
     </>
